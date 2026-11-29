@@ -1,0 +1,13 @@
+# Never copy local .env secrets or git metadata into Docker images
+.env
+.env.*
+!.env.example
+.git/
+.github/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+Dockerfile*
+compose*.yaml
+docker-compose*.yml

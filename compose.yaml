@@ -1,0 +1,24 @@
+services:
+  telegram-academy:
+    build:
+      context: .
+    image: ghcr.io/chenzhaoyilila/telegram-academy:local
+    container_name: telegram-academy
+    init: true
+    restart: unless-stopped
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    env_file:
+      - path: .env
+        required: false
+    # Keep container ready in background for `docker compose exec` & LazyVim `<leader>rd`
+    entrypoint: ["sleep", "infinity"]
+    command: []
+    stdin_open: true
+    tty: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

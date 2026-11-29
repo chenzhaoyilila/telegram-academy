@@ -1,0 +1,10 @@
+# Never commit bot tokens or local env secrets
+.env
+.env.*
+!.env.example
+
+# Python cache & OS junk
+__pycache__/
+*.pyc
+.DS_Store
+._*

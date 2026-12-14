@@ -1,0 +1,88 @@
+name: Telegram Channel Layout Publisher
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Channel layout action"
+        required: true
+        default: "sync_layout"
+        type: choice
+        options:
+          - sync_layout
+          - republish_layout
+          - post_quiz
+          - inspect
+          - dry_run
+      quiz_index:
+        description: "Quiz poll topic (used by post_quiz / republish_layout)"
+        required: false
+        default: "0"
+        type: choice
+        options:
+          - "0"
+          - "1"
+          - "2"
+
+concurrency:
+  group: telegram-academy-state
+  cancel-in-progress: false
+
+jobs:
+  publish-layout:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Execute Telegram layout action
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ACTION: ${{ inputs.action }}
+          QUIZ_INDEX: ${{ inputs.quiz_index || '0' }}
+        run: |
+          set -euo pipefail
+
+          if [ "$ACTION" = "dry_run" ]; then
+            python3 publish_demo.py --dry-run --post-quiz "$QUIZ_INDEX"
+            exit 0
+          fi
+
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
+            echo "::error::Missing TELEGRAM_BOT_TOKEN secret. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          case "$ACTION" in
+            inspect)
+              python3 publish_demo.py --inspect
+              ;;
+            post_quiz)
+              python3 publish_demo.py --post-quiz "$QUIZ_INDEX"
+              ;;
+            republish_layout)
+              python3 publish_demo.py --republish --post-quiz "$QUIZ_INDEX"
+              ;;
+            sync_layout|*)
+              python3 publish_demo.py --sync-layout --post-quiz "$QUIZ_INDEX"
+              ;;
+          esac
+
+      - name: Save channel message IDs for future in-place updates
+        run: |
+          if git diff --quiet -- state/channel_state.json; then
+            echo "No layout state changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/channel_state.json
+          git commit -m "chore(state): update Telegram channel layout message IDs [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

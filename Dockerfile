@@ -5,7 +5,7 @@
 FROM python:3.13-slim
 
 LABEL org.opencontainers.image.source="https://github.com/chenzhaoyilila/telegram-academy"
-LABEL org.opencontainers.image.description="Automated Telegram Bot API channel publisher, lesson controller & quiz poll runner"
+LABEL org.opencontainers.image.description="Free-tier Telegram Magazine Layout publisher, course catalog controller & cloud YouTube RSS notifier"
 LABEL org.opencontainers.image.licenses="MIT"
 
 ARG UID=1000
@@ -21,9 +21,12 @@ RUN groupadd --gid "${GID}" botuser \
 
 WORKDIR /workspace
 COPY --chown=botuser:botuser publish_demo.py README.md .env.example /workspace/
+COPY --chown=botuser:botuser telegram_academy /workspace/telegram_academy/
+COPY --chown=botuser:botuser data /workspace/data/
+COPY --chown=botuser:botuser state /workspace/state/
 
 USER botuser
 
-# Default standalone run executes a safe local dry-run preview (pass --inspect or no args with .env to publish live)
+# Default standalone run executes a safe local dry-run preview
 ENTRYPOINT ["python3", "publish_demo.py"]
 CMD ["--dry-run"]

@@ -1,0 +1,99 @@
+name: YouTube → Telegram Auto-Notifier
+
+on:
+  schedule:
+    # Checks @michaelchen4098 YouTube RSS feed every 30 minutes in GitHub's cloud (free)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Notification action"
+        required: true
+        default: "check_new"
+        type: choice
+        options:
+          - check_new
+          - notify_latest
+          - dry_run
+      video_id_or_url:
+        description: "Optional specific YouTube Video ID or URL (overrides mode when filled)"
+        required: false
+        default: ""
+        type: string
+      include_recordings:
+        description: "Include raw 'Recording the courses' stream uploads?"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: telegram-academy-state
+  cancel-in-progress: false
+
+jobs:
+  youtube-sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Run YouTube RSS check & Telegram notifier
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INPUT_MODE: ${{ inputs.mode || 'check_new' }}
+          INPUT_VIDEO: ${{ inputs.video_id_or_url || '' }}
+          YOUTUBE_INCLUDE_RECORDINGS: ${{ inputs.include_recordings == true && '1' || '0' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+
+          if [ "$INPUT_MODE" = "dry_run" ]; then
+            python3 publish_demo.py --notify-video "${INPUT_VIDEO:-latest}" --dry-run
+            exit 0
+          fi
+
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
+            {
+              echo "### ⚠️ Action Needed: Add \`TELEGRAM_BOT_TOKEN\` Secret"
+              echo ""
+              echo "To activate live Telegram notifications in the cloud:"
+              echo "1. Open **Settings → Secrets and variables → Actions** in this GitHub repository."
+              echo "2. Add repository secret **\`TELEGRAM_BOT_TOKEN\`** (from \`@BotFather\`)."
+              echo "3. *(Recommended)* Add repository secret **\`TELEGRAM_CHAT_ID\`** (e.g. \`@your_channel_handle\`)."
+              echo ""
+              echo "Running a safe \`--dry-run\` preview against your live YouTube RSS feed in the meantime:"
+            } >> "$GITHUB_STEP_SUMMARY"
+            python3 publish_demo.py --notify-video latest --dry-run
+            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+              echo "::error::TELEGRAM_BOT_TOKEN repository secret is not configured yet."
+              exit 1
+            fi
+            exit 0
+          fi
+
+          if [ -n "$INPUT_VIDEO" ]; then
+            python3 publish_demo.py --notify-video "$INPUT_VIDEO"
+          elif [ "$INPUT_MODE" = "notify_latest" ]; then
+            python3 publish_demo.py --notify-video latest
+          else
+            python3 publish_demo.py --check-youtube
+          fi
+
+      - name: Persist updated video notification & catalog state
+        run: |
+          if git diff --quiet -- state/channel_state.json data/catalog.json; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/channel_state.json data/catalog.json
+          git commit -m "chore(state): record YouTube notification & catalog sync [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main"]
     tags: ["v*"]
+    paths-ignore:
+      - "state/**"
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -22,6 +24,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Run unit test suite
+        run: python3 -m unittest discover -s tests -v
 
       - name: Dry-run smoke check (no credentials required)
         run: python3 publish_demo.py --dry-run

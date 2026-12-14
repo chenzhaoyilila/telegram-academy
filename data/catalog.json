@@ -1,0 +1,206 @@
+{
+  "profile": {
+    "name": "Zhaoyi Chen",
+    "handle": "@chenzhaoyilila",
+    "website_url": "https://chenzhaoyilila.github.io/",
+    "github_url": "https://github.com/chenzhaoyilila",
+    "lectures_repo_url": "https://github.com/chenzhaoyilila/All-files-of-lectures",
+    "youtube_handle": "@michaelchen4098",
+    "youtube_channel_id": "UCe4MKftKv0lpvts3PjkYcAw",
+    "youtube_url": "https://www.youtube.com/@michaelchen4098"
+  },
+  "series": [
+    {
+      "key": "causal_inference",
+      "code": "01",
+      "title_en": "Causal Inference",
+      "title_zh": "因果推断系列课程",
+      "playlist_id": "PLbmmabqWGKCk",
+      "playlist_url": "https://www.youtube.com/playlist?list=PLbmmabqWGKCk",
+      "slides_dir_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/tree/main/SlidesCausalInference/Courses",
+      "hashtags": ["#causal_inference", "#videos", "#slides"],
+      "chapters": [
+        {
+          "title": "I · Foundations & Statistics Review (基础与统计回顾)",
+          "slides_label": "Intro.tex",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/blob/main/SlidesCausalInference/Courses/Intro.tex",
+          "videos": [
+            {"ep": "01", "id": "zEWh9bNutCU", "title": "Introduction to Causal Inference"},
+            {"ep": "02", "id": "WozDCtOudOM", "title": "The Statistics Review You Actually Need First"}
+          ]
+        },
+        {
+          "title": "II · Potential Outcomes & SUTVA (潜在结果框架)",
+          "slides_label": "Framework.tex",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/blob/main/SlidesCausalInference/Courses/Framework.tex",
+          "videos": [
+            {"ep": "03", "id": "8G8BtWzP22Q", "title": "Potential Outcome Framework (Part 1)"},
+            {"ep": "04", "id": "AVayJVnfNcs", "title": "Potential Outcome Framework (Part 2)"}
+          ]
+        },
+        {
+          "title": "III · Randomized Experiments (随机对照实验 RCT)",
+          "slides_label": "Randomizaiton.tex",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/blob/main/SlidesCausalInference/Courses/Randomizaiton.tex",
+          "videos": [
+            {"ep": "05", "id": "6ZGeAf23y0o", "title": "Randomized Experiments (Part 1)"},
+            {"ep": "06", "id": "aoAZqtQh9Ho", "title": "Randomized Experiments (Part 2)"}
+          ]
+        },
+        {
+          "title": "IV · Selection on Observables, Doubly Robust & Coding (可观测选择与代码实战)",
+          "slides_label": "Selection.tex",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/blob/main/SlidesCausalInference/Courses/Selection.tex",
+          "videos": [
+            {"ep": "07", "id": "8MhmxGRYnUc", "title": "Selection on Observables (Part 1)"},
+            {"ep": "08", "id": "_yQT34zplUw", "title": "Selection on Observables (Part 2)"},
+            {"ep": "09", "id": "-fY8he3YSCo", "title": "Selection on Observables (Part 3)"},
+            {"ep": "10", "id": "p2oquSYHDBA", "title": "Selection on Observables (Part 4)"},
+            {"ep": "11", "id": "CejT2dWxqYo", "title": "Selection on Observables (Part 5)"},
+            {"ep": "12", "id": "hs_V-08SPb0", "title": "Doubly Robust Estimator (Intro)"},
+            {"ep": "13", "id": "8xtShu-3WoQ", "title": "Coding Session: Selection on Observables (Part I)"}
+          ]
+        },
+        {
+          "title": "V · Instrumental Variables (工具变量法 IV)",
+          "slides_label": "Randomizaiton.tex",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/blob/main/SlidesCausalInference/Courses/Randomizaiton.tex",
+          "videos": [
+            {"ep": "14", "id": "6aLdC9GLqvc", "title": "Instrumental Variable (Part 1)"},
+            {"ep": "15", "id": "YJkHTcu7Acs", "title": "Instrumental Variable (Part 2)"},
+            {"ep": "16", "id": "d1Pzjc7lXEE", "title": "Instrumental Variable (Part 3)"}
+          ]
+        },
+        {
+          "title": "VI · Difference-in-Differences (双重差分法 DiD)",
+          "slides_label": "CIAndTime.tex",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/blob/main/SlidesCausalInference/Courses/CIAndTime.tex",
+          "videos": [
+            {"ep": "17", "id": "cNQHzSh4_vk", "title": "Difference in Differences (Part 1)"},
+            {"ep": "18", "id": "6nevpsf9HE0", "title": "Difference in Differences (Part 2)"},
+            {"ep": "19", "id": "KSpElwPnFY8", "title": "Difference in Differences (Part 3)"}
+          ]
+        },
+        {
+          "title": "VII · Regression Discontinuity Design (断点回归设计 RDD)",
+          "slides_label": "Courses/",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures/tree/main/SlidesCausalInference/Courses",
+          "videos": [
+            {"ep": "20", "id": "hY8Zba_XSqg", "title": "Regression Discontinuity Design (Part I)"},
+            {"ep": "21", "id": "sHf8_gvaSfA", "title": "Regression Discontinuity (Part II.1)"},
+            {"ep": "22", "id": "hsMsyKwbI6E", "title": "Regression Discontinuity Design (Part II.2)"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "micro_theory",
+      "code": "02",
+      "title_en": "Microeconomic Theory",
+      "title_zh": "微观经济理论系列",
+      "playlist_id": "PLT1moM9cxSgU",
+      "playlist_url": "https://www.youtube.com/playlist?list=PLT1moM9cxSgU",
+      "slides_dir_url": "https://github.com/chenzhaoyilila/All-files-of-lectures",
+      "hashtags": ["#micro_theory", "#game_theory", "#videos"],
+      "chapters": [
+        {
+          "title": "I · Preference, Choice & Consumer Theory (偏好与选择)",
+          "slides_label": "Lecture Repo",
+          "slides_url": "https://github.com/chenzhaoyilila/All-files-of-lectures",
+          "videos": [
+            {"ep": "01", "id": "tBrxW2ORLNE", "title": "Preference and Choice (Part 1, Chapter 1, 1)"}
+          ]
+        }
+      ]
+    }
+  ],
+  "coursework": [
+    {
+      "key": "bankingmodel",
+      "category": "micro_banking",
+      "icon": "🏦",
+      "title": "Microeconomics of Banking · Interactive Models (Ch. 1–9)",
+      "title_zh": "银行微观经济学交互模型",
+      "url": "https://github.com/chenzhaoyilila/bankingmodel",
+      "docker_image": "ghcr.io/chenzhaoyilila/bankingmodel:latest",
+      "summary": "Interactive 4-step equilibrium visualizations (01 Setting → 02 Mechanism → 03 Result → 04 My View) based on Freixas & Rochet (MIT Press, 3rd ed.), with EN / 中文 / DE toggle.",
+      "highlights": [
+        "Chapters 1–9 equilibrium curves, comparative statics & live solver",
+        "40 verified mathematical & smoke tests inside Docker"
+      ]
+    },
+    {
+      "key": "backtest_market",
+      "category": "quant_finance",
+      "icon": "📈",
+      "title": "backtest_market · Unified Quant Backtesting Lab",
+      "title_zh": "量化回测统一实验平台",
+      "url": "https://github.com/chenzhaoyilila/backtest_market",
+      "docker_image": "ghcr.io/chenzhaoyilila/backtest_market:latest",
+      "summary": "Three-engine quantitative research suite combining TradingView, QuantConnect, and VectorBT workflows in one Dockerized lab.",
+      "highlights": [
+        "TradingView Mode: Pine Script v5 editor, candlestick + RSI/MACD charts",
+        "QuantConnect Mode: Python & C# multi-asset QCAlgorithm (equities, futures, options)",
+        "VectorBT Mode: 1,000+ grid NumPy matrix heatmaps & Markowitz efficient frontier"
+      ]
+    },
+    {
+      "key": "financial_engineering",
+      "category": "quant_finance",
+      "icon": "💹",
+      "title": "Financial Engineering · 10-Step Pricing & Risk Course",
+      "title_zh": "金融工程十步定价与风控课程",
+      "url": "https://github.com/chenzhaoyilila/Cloud/tree/claude/trusting-babbage-hzj3f8/docs/finance",
+      "summary": "Step-by-step derivatives & fixed-income curriculum implemented in Java 21 + JUnit tests benchmarked against textbook solutions.",
+      "highlights": [
+        "Steps 01–05: Time Value of Money, Bond Pricing, Duration/Convexity, GBM, Black-Scholes",
+        "Steps 06–10: The Greeks, Binomial Trees, Monte Carlo, Implied Volatility & Value at Risk (VaR)"
+      ]
+    },
+    {
+      "key": "beamer_slides",
+      "category": "slides",
+      "icon": "📄",
+      "title": "All-files-of-lectures · LaTeX Beamer Decks & Theme",
+      "title_zh": "开源课程讲义与 LaTeX Beamer 模板",
+      "url": "https://github.com/chenzhaoyilila/All-files-of-lectures",
+      "summary": "Open-source LaTeX Beamer lecture decks (Intro, Framework, Randomization/IV, Selection, CI & Time) plus modular Beamer configuration & bibliography.",
+      "highlights": [
+        "5 complete Causal Inference Beamer decks + DAG figures",
+        "Reusable Beamer config (colors, commands, fonts, layouts, theme) & bibliography.bib"
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "question": "Quiz [Causal Inference]: When does the naive difference E[Y|D=1] - E[Y|D=0] equal the true ATT?",
+      "options": [
+        "Whenever sample size N -> infinity (Law of Large Numbers)",
+        "When E[Y(0) | D=1] = E[Y(0) | D=0] (zero baseline selection bias)",
+        "Only when treatment effects Y_i(1) - Y_i(0) are identical for all i"
+      ],
+      "correct_option_id": 1,
+      "explanation": "Naive Diff = ATT + {E[Y(0)|D=1] - E[Y(0)|D=0]}. Larger N shrinks variance, not selection bias! Randomization ensures E[Y(0)|D=1] = E[Y(0)|D=0]."
+    },
+    {
+      "question": "Quiz [Difference-in-Differences]: What is the key identifying assumption of canonical 2x2 DiD?",
+      "options": [
+        "Treated and control groups have identical baseline levels before treatment",
+        "Counterfactual untreated outcomes follow parallel trends over time",
+        "Treatment is randomly assigned across all units in period t=1"
+      ],
+      "correct_option_id": 1,
+      "explanation": "DiD allows permanent baseline level differences! It requires Parallel Trends: absent treatment, treated and control average outcomes would evolve in parallel."
+    },
+    {
+      "question": "Quiz [Regression Discontinuity]: Sharp RDD identifies which causal parameter at cutoff c?",
+      "options": [
+        "Global ATE across all values of the running variable X",
+        "Local ATE right at the cutoff E[Y(1) - Y(0) | X = c] under continuity",
+        "ATT only for units farthest away from the threshold c"
+      ],
+      "correct_option_id": 1,
+      "explanation": "When E[Y(1)|X=x] and E[Y(0)|X=x] are continuous at X=c, taking right minus left limits at c isolates E[Y(1)-Y(0) | X=c]."
+    }
+  ]
+}
